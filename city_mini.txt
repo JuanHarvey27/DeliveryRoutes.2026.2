@@ -1,0 +1,9 @@
+# Workshop - Small example of section 6 (the optimal route is 2.44 km starting at A).
+# One street per line: from,to,distance_in_meters,direction
+A,B,300,TwoWay
+B,C,100,TwoWay
+C,D,200,OneWay
+B,E,250,TwoWay
+E,F,150,TwoWay
+D,F,400,TwoWay
+F,G,120,TwoWay

@@ -1,0 +1,8 @@
+# Workshop - Small example of section 6.
+# One task per line: location,action,package
+C,Pickup,1
+G,Delivery,1
+E,Pickup,2
+D,Delivery,2
+G,Pickup,3
+A,Delivery,3
