@@ -11,4 +11,10 @@
     <ProjectReference Include="..\Backend\Backend.csproj" />
   </ItemGroup>
 
+  <!-- Copies the data files of the repository root next to the program, so that
+       the program also finds city.txt and packages.txt when it runs inside the Frontend folder. -->
+  <ItemGroup>
+    <None Include="..\*.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
