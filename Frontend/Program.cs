@@ -1,4 +1,4 @@
-﻿// Program.cs  (Workshop - Delivery routes: reads the city map and the package tasks)
+﻿// Program.cs  (Workshop - Delivery routes: reads the files and computes the shortest paths)
 // Usage: dotnet run --project Frontend -- city.txt packages.txt D
 using Backend;
 
@@ -24,19 +24,24 @@ try
         return 1;
     }
 
+    DistanceTable distances = DistanceTable.ForDeliveries(city.Graph, start, packages);
+
     Console.WriteLine();
     Console.WriteLine($"Start location: {start}");
     Console.WriteLine($"Packages: {packages.Count}   Locations: {city.LocationCount}   " +
                       $"Streets: {city.StreetCount} ({city.OneWayStreetCount} one-way)");
     Console.WriteLine();
-    Console.WriteLine("Package  Pickup  Delivery");
-    foreach (var package in packages)
+    Console.WriteLine($"Dijkstra was run from {distances.Points.Count} points. Shortest paths from {start}:");
+
+    var targets = distances.Points.Where(point => point != start).OrderBy(point => distances.Distance(start, point));
+    foreach (string target in targets)
     {
-        Console.WriteLine($"{package.Id,7}  {package.Pickup,-6}  {package.Delivery}");
+        string path = string.Join(" -> ", distances.PathBetween(start, target));
+        Console.WriteLine($"  {target,-3} {distances.Distance(start, target),6} m   {path}");
     }
     return 0;
 }
-catch (DataFileException ex)
+catch (Exception ex) when (ex is DataFileException or ReachabilityException)
 {
     Console.Error.WriteLine(ex.Message);
     return 1;
